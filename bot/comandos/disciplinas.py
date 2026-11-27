@@ -6,12 +6,14 @@ from bot.entidades.callback import CallbackData as CD
 from bot.entidades.comando import criar_comando
 from bot.entidades.mensagem import MsgDisciplina, MsgListaDeResultados
 from bot.entidades.resultados import Resultado
-from bot.textos.disciplinas import TxtDisc, TxtOfc
+from bot.textos.disciplinas import TxtDisc, TxtHorarios, TxtOfc
 from bot.utils import check_args
 from constantes import SIGLAS_DEPTOS, URLICMC
 from db.read.disciplina import (
     buscar_disc_por_codigo,
     buscar_discs_por_nome,
+    buscar_docentes_por_nome,
+    buscar_horarios_por_nome_prof,
     buscar_oferecimentos_por_codigo_disc,
     buscar_requisitos_por_codigo_disc,
 )
@@ -72,6 +74,39 @@ async def discnome(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
         # Lista dos possíveis resultados com paginação
         lista = [Resultado(r.nome, r.codigo, f"({r.codigo}) {r.nome}") for r in res]
         msg_botoes = MsgListaDeResultados(bot, msg.from_user.id, lista, nome, CD.ItemPg.DISCIPLINA)
+
+    await msg_botoes.enviar_primeira_mensagem(msg)  # Manda a mensagem
+
+
+@criar_comando(
+    nome="aulas",
+    descricao="Aulas de um docente",
+    validador=check_args,
+    msg_erro="❌ Uso correto do comando: aulas [nome]",
+)
+async def aulas(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
+
+    nome = " ".join(args)  # Nome do docente a ser buscado
+
+    # Obtém resultados da busca dos nomes
+    res = buscar_docentes_por_nome(nome)
+
+    if len(res) == 0:  # Se não encontrou nada
+        txt = TxtHorarios.DOCENTE_NAO_ENCONTRADO(nome)
+        # Responde o bot
+        await bot.reply_to(msg, txt, parse_mode="HTML")
+        return
+    if len(res) == 1:
+        # Caso a busca sugira que um resultado é o mais provável, imprimimos esse resultado
+        nome = res[0]
+        horarios = buscar_horarios_por_nome_prof(nome)
+        txt = TxtHorarios.HORARIOS(nome, horarios)
+        await bot.reply_to(msg, txt, parse_mode="HTML")
+        return
+
+    # Lista dos possíveis resultados com paginação
+    lista = [Resultado(r, r, f"{r}") for r in res]
+    msg_botoes = MsgListaDeResultados(bot, msg.from_user.id, lista, nome, CD.ItemPg.HORARIOS)
 
     await msg_botoes.enviar_primeira_mensagem(msg)  # Manda a mensagem
 

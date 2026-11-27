@@ -12,7 +12,7 @@ from bot.entidades.mensagem import (
     MsgPessoa,
 )
 from bot.textos.comissoes import TxtComissao
-from bot.textos.disciplinas import TxtDisc
+from bot.textos.disciplinas import TxtDisc, TxtHorarios
 from bot.textos.pesquisas import TxtPesquisa
 from bot.textos.pessoas import TxtPessoa
 from bot.textos.utils import MSG_EXPIRADA, MSG_USUARIO_INVALIDO
@@ -101,6 +101,7 @@ async def handler_res_de_busca(call: CallbackQuery, bot: AsyncTeleBot) -> None:
             CD.ItemPg.PESQUISA: enviar_mensagem_da_pesquisa_pelo_id,
             CD.ItemPg.DISCIPLINA: enviar_mensagem_da_disciplina_pelo_codigo,
             CD.ItemPg.COMISSAO: enviar_mensagem_da_comissao_pelo_cod_e_sigla,
+            CD.ItemPg.HORARIOS: enviar_mensagem_dos_horarios_pelo_nome,
         }
         await funcs[CD.ItemPg(cod)](msg_lista.id_usuario, id_chat, bot, id_entidade)
 
@@ -164,5 +165,15 @@ async def enviar_mensagem_da_comissao_pelo_cod_e_sigla(
         txt = TxtComissao.COMISSAO(comissao)
     else:
         txt = TxtComissao.COD_NAO_ENCONTRADO(codigo, sigla)
+
+    await bot.send_message(id_chat, txt, parse_mode="HTML", link_preview_options=LinkPrev(True))
+
+
+async def enviar_mensagem_dos_horarios_pelo_nome(
+    id_usuario: int, id_chat: int, bot: AsyncTeleBot, cod_com: str
+) -> None:
+    # Efetua a busca
+    horarios = buscar_horarios_por_nome_prof(cod_com)
+    txt = TxtHorarios.HORARIOS(cod_com, horarios)
 
     await bot.send_message(id_chat, txt, parse_mode="HTML", link_preview_options=LinkPrev(True))

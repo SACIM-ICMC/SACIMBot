@@ -13,6 +13,7 @@ class CallbackData:
     class ItemPg(StrEnum):
         PESSOA = "pid"
         DISCIPLINA = "did"
+        HORARIOS = "hid"
         PESQUISA = "qid"
         COMISSAO = "cid"
 

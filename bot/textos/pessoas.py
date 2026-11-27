@@ -3,8 +3,8 @@ from typing import TypedDict
 from telebot.formatting import hbold, hcode, hitalic, hlink
 
 from bot.utils import formatar_email
-from constantes import DIAS, MAX_RESULTADOS, URLICMC
-from entidades.oferecimento import Horario, HorarioOfcProfessor
+from constantes import MAX_RESULTADOS, URLICMC
+from entidades.oferecimento import Horario
 from entidades.pessoa import PessoaICMC
 
 
@@ -51,32 +51,6 @@ class TxtPessoa:
             "\n"
             f"{'' if not pesquisas else f'👨‍🔬 {hbold('Áreas de pesquisas:')}\n{'\n'.join(pesquisas)}\n\n'}"
             f"{f'{hitalic('Fonte:')} {hlink(URLICMC.PESSOA(pessoa.id_site), URLICMC.PESSOA(pessoa.id_site))}'}\n"
-        )
-
-    def HORARIOS(pessoa: str, horarios: list[HorarioOfcProfessor]) -> str:
-        if not horarios:
-            return f"❌ A pessoa {hbold(pessoa)} não ministra aulas de GRADUAÇÃO nesse semestre!\n"
-
-        # Agrupa os horários por turmas
-        horarios_por_disc: dict[str, HorariosPorDisc] = {}
-        for h in horarios:
-            chave = f"{h.cod_disc}-{h.cod_turma}"
-            # Cria a chave no dicionário se não houver
-            if chave not in horarios_por_disc:
-                horarios_por_disc[chave] = {"nome": h.nome, "obs": h.obs, "lista": []}
-            # Insere na lista
-            horarios_por_disc[chave]["lista"].append(h.horario)
-
-        # Formatações
-        txt_discs = []
-        for codigos, disc in horarios_por_disc.items():
-            txt = f"📌 {hbold(f'{codigos} {disc['nome']}')}\n{hitalic(disc['obs'])}\n"
-            for h in disc["lista"]:
-                txt += f"⏱️ {DIAS.get(h.dia)}, {h.horario_inicio} às {h.horario_termino}\n"
-            txt_discs.append(txt)
-
-        return (
-            f"{hbold(f'⏰ Horários de aula de GRADUAÇÃO de {pessoa}')}:\n\n{'\n'.join(txt_discs)}"
         )
 
     def NAO_ENCONTRADA(nome: str) -> str:

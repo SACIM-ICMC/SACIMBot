@@ -1,9 +1,8 @@
+import re
+import unicodedata
 from typing import Any
 
 from rapidfuzz import fuzz
-import unicodedata
-import re
-
 
 from db.conexao import conectar
 

@@ -16,12 +16,22 @@ def buscar_disc_por_codigo(codigo: str) -> Disciplina | None:
         return {} if not res else Disciplina.from_dict(json.loads(res[0]))
 
 
+# Realiza a busca de disciplinas com base no nome fornecido
 def buscar_discs_por_nome(nome: str) -> tuple[bool, list[Disciplina]]:
     # Realiza a busca e retorna
     auto_sugerir, res = buscar_por_proximidade(nome, "disciplina", "nome", ["dados"])
     res_formatado = [Disciplina.from_dict(json.loads(r["dados"])) for r in res]
 
     return auto_sugerir, res_formatado
+
+
+# Obtém uma lista de docentes que oferecem disciplinas com base no nome
+def buscar_docentes_por_nome(nome: str) -> list[str]:
+    # Realiza a busca e retorna
+    _, res = buscar_por_proximidade(nome, "disc_ofc_horario_prof", "nome", ["nome"])
+    res_unico = list(dict.fromkeys([r["nome"] for r in res]))  # Seleciona valores únicos
+
+    return res_unico
 
 
 # Busca todos os oferecimentos de um professor pelo seu nome

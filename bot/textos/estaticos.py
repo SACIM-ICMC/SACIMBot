@@ -197,6 +197,7 @@ Vai pra puta que pariu,
         "/cartilha: Cartilhas de cursos da SACIM 2026.\n"
         "\n"
         f"🌐 {hbold('Buscas')}\n"
+        "⭐ /aulas [nome]: Horários das aulas de graduação de um docente.\n"
         "⭐ /pessoa [nome]: Informações de uma pessoa (exceto alunos) do ICMC.\n"
         "⭐ /nomedisc [nome]: Informações de uma disciplina pelo nome.\n"
         "/disc [código]: Informações de uma disciplina pelo código.\n"
@@ -229,7 +230,7 @@ Vai pra puta que pariu,
         "\n"
         f"Sinta-se livre para explorar o código e nos ajudar a construir o Bot!\n"
         "\n"
-        f"{hbold("Repositório")}: {hlink("SACIM-ICMC/SACIMBot", RedesSACIM.REPO)}\n"
+        f"{hbold('Repositório')}: {hlink('SACIM-ICMC/SACIMBot', RedesSACIM.REPO)}\n"
     )
 
     def VERSOES(versoes: list[Versao]) -> str:

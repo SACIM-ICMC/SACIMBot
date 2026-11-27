@@ -1,7 +1,7 @@
+import secrets
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from uuid import uuid4
 
 from telebot.async_telebot import AsyncTeleBot
 from telebot.types import InlineKeyboardMarkup, LinkPreviewOptions, Message
@@ -10,7 +10,7 @@ from bot.entidades.botao import gerar_botoes_da_msg_lista, gerar_botoes_do_menu
 from bot.entidades.callback import CallbackData as CD
 from bot.entidades.menu import Menu
 from bot.entidades.resultados import ResDeBusca, Resultado
-from bot.textos.disciplinas import TxtDisc
+from bot.textos.disciplinas import TxtDisc, TxtHorarios
 from bot.textos.pesquisas import TxtPesquisa
 from bot.textos.pessoas import TxtPessoa
 from bot.textos.resultados import TxtResDeBusca
@@ -40,7 +40,7 @@ class MsgComBotoesDinamicos(ABC):
         # Definição da data (para limpeza automática)
         self.data_criacao = datetime.now()
         # Inserção no dicionário
-        self.id_custom = uuid4().hex
+        self.id_custom = secrets.token_hex(2)
         MSGS_COM_BOTOES_DINAMICOS[self.id_custom] = self
 
     async def enviar_primeira_mensagem(self, identificador: Message | int) -> None:
@@ -181,7 +181,7 @@ class MsgPessoa(MsgMenu):
             case CD.ItemMenu.CAPA_PESSOA:
                 self.txt = TxtPessoa.PESSOA(self.pessoa, self.pesquisas)
             case CD.ItemMenu.HORARIOS:
-                self.txt = TxtPessoa.HORARIOS(self.pessoa.nome, self.horarios)
+                self.txt = TxtHorarios.HORARIOS(self.pessoa.nome, self.horarios)
         self.txt += TXT_DICA_MENU_NAVEGACAO
 
 
@@ -227,6 +227,7 @@ class MsgListaDeResultados(MsgComBotoesDinamicos):
             CD.ItemPg.PESSOA: "pessoas",
             CD.ItemPg.PESQUISA: "pesquisas",
             CD.ItemPg.DISCIPLINA: "disciplinas",
+            CD.ItemPg.HORARIOS: "docentes",
             CD.ItemPg.COMISSAO: "comissões",
         }
         self.nome_entidade = nomes[self.tipo_res]

@@ -1,12 +1,19 @@
 from enum import StrEnum
+from typing import TypedDict
 
 from telebot.formatting import escape_html as scp
 from telebot.formatting import hbold, hcode, hitalic
 
 from constantes import DIAS
 from entidades.disciplina import Disciplina
-from entidades.oferecimento import Oferecimento
+from entidades.oferecimento import Horario, HorarioOfcProfessor, Oferecimento
 from entidades.requisito import Requisito
+
+
+class HorariosPorDisc(TypedDict):
+    nome: str
+    obs: str
+    lista: list[Horario]
 
 
 class TxtDisc:
@@ -153,6 +160,38 @@ class TxtDisc:
             lista_ofcs.append(txt)
 
         return txt_ofcs + "\n".join(lista_ofcs)
+
+
+class TxtHorarios(StrEnum):
+    def DOCENTE_NAO_ENCONTRADO(pessoa: str) -> str:
+        return f"❌ O docente {hcode(pessoa)} não foi encontrado!\n"
+
+    def HORARIOS(pessoa: str, horarios: list[HorarioOfcProfessor]) -> str:
+        if not horarios:
+            return f"❌ A pessoa {hbold(pessoa)} não ministra aulas de GRADUAÇÃO nesse semestre!\n"
+
+        # Agrupa os horários por turmas
+        horarios_por_disc: dict[str, HorariosPorDisc] = {}
+        for h in horarios:
+            chave = f"{h.cod_disc}-{h.cod_turma}"
+            # Cria a chave no dicionário se não houver
+            if chave not in horarios_por_disc:
+                horarios_por_disc[chave] = {"nome": h.nome, "obs": h.obs, "lista": []}
+            # Insere na lista
+            horarios_por_disc[chave]["lista"].append(h.horario)
+
+        # Formatações
+        txt_discs = []
+        for codigos, disc in horarios_por_disc.items():
+            obs = disc["obs"] or ""
+            txt = f"📌 {hbold(f'{codigos} {disc['nome']}')}\n{hitalic(obs)}\n"
+            for h in disc["lista"]:
+                txt += f"⏱️ {DIAS.get(h.dia)}, {h.horario_inicio} às {h.horario_termino}\n"
+            txt_discs.append(txt)
+
+        return (
+            f"{hbold(f'⏰ Horários de aula de GRADUAÇÃO de {pessoa}')}:\n\n{'\n'.join(txt_discs)}"
+        )
 
 
 class TxtOfc(StrEnum):

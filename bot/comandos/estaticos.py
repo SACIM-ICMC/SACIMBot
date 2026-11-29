@@ -3,23 +3,27 @@ import json
 from telebot.async_telebot import AsyncTeleBot
 from telebot.types import Message
 
-from bot.entidades.comando import criar_comando
+from bot.telegram.comandos.comando import (
+    criar_comando,
+    criar_comando_arquivo,
+    criar_comando_estatico,
+)
 from bot.textos.estaticos import TxtArquivos, TxtInfos, TxtSACIM
 from constantes import Caminhos
 from entidades.changelog import Versao
 
-criar_comando("biblio", "Sobre a Biblioteca Achille Bassi", msg_estatica=TxtInfos.BIBLIO)
-criar_comando("cartilha", "Cartilhas SACIM 2026", msg_estatica=TxtInfos.CARTILHAS)
-criar_comando("eduroam", "Como configurar a eduroam", msg_estatica=TxtInfos.EDUROAM)
-criar_comando("grad", "Serviço de Graduação", msg_estatica=TxtInfos.GRAD)
-criar_comando("hino", "Hino do CAASO", msg_estatica=TxtSACIM.HINO)
-criar_comando("invites", "Links de grupos do Telegram", ["invite"], msg_estatica=TxtSACIM.INVITES)
-criar_comando("museu", "Sobre o Museu de Computação", msg_estatica=TxtInfos.MUSEU)
-criar_comando("printer", "Como imprimir na Pró-Aluno", msg_estatica=TxtInfos.PRINTER)
-criar_comando("redes", "Redes da SACIM", msg_estatica=TxtSACIM.REDES)
-criar_comando("repo", "Repositório do Bot", ["github"], msg_estatica=TxtSACIM.REPO)
-criar_comando("reservas", "Como reservar salas", msg_estatica=TxtInfos.RESERVAS)
-criar_comando("vpn", "Como configurar a VPN USP", msg_estatica=TxtInfos.VPN)
+criar_comando_estatico("biblio", "Sobre a Biblioteca Achille Bassi", TxtInfos.BIBLIO)
+criar_comando_estatico("cartilha", "Cartilhas SACIM 2026", TxtInfos.CARTILHAS)
+criar_comando_estatico("eduroam", "Como configurar a eduroam", TxtInfos.EDUROAM)
+criar_comando_estatico("grad", "Serviço de Graduação", TxtInfos.GRAD)
+criar_comando_estatico("hino", "Hino do CAASO", TxtSACIM.HINO)
+criar_comando_estatico("invites", "Links de grupos do Telegram", TxtSACIM.INVITES, ["invite"])
+criar_comando_estatico("museu", "Sobre o Museu de Computação", TxtInfos.MUSEU)
+criar_comando_estatico("printer", "Como imprimir na Pró-Aluno", TxtInfos.PRINTER)
+criar_comando_estatico("redes", "Redes da SACIM", TxtSACIM.REDES)
+criar_comando_estatico("repo", "Repositório do Bot", TxtSACIM.REPO, ["github"])
+criar_comando_estatico("reservas", "Como reservar salas", TxtInfos.RESERVAS)
+criar_comando_estatico("vpn", "Como configurar a VPN USP", TxtInfos.VPN)
 
 
 @criar_comando("versoes", "Versões do Bot", ["changelog"])
@@ -39,7 +43,7 @@ async def start(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
 
 
 @criar_comando("help", "Sobre os Comandos", ["ajuda"])
-async def help(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
+async def ajuda(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
     with open(Caminhos.LOGO, "rb") as logo:
         await bot.send_photo(msg.chat.id, logo)
         await bot.send_message(msg.chat.id, TxtSACIM.HELP, parse_mode="HTML")
@@ -47,38 +51,12 @@ async def help(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
 
 # Envio de arquivos
 
-
-@criar_comando(nome="cal2026", descricao="Calendário Escolar 2026")
-async def cal2026(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
-    with open(Caminhos.A_CAL_2026, "rb") as doc:
-        # Responde o bot
-        await bot.send_document(
-            msg.chat.id,
-            doc,
-            caption=TxtArquivos.CALENDARIO(2026),
-            parse_mode="HTML",
-        )
-
-
-@criar_comando(nome="cal2027", descricao="Calendário Escolar 2027")
-async def cal2027(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
-    with open(Caminhos.A_CAL_2027, "rb") as doc:
-        # Responde o bot
-        await bot.send_document(
-            msg.chat.id,
-            doc,
-            caption=TxtArquivos.CALENDARIO(2027),
-            parse_mode="HTML",
-        )
-
-
-@criar_comando(nome="matriculas", descricao="Informativo de matrículas")
-async def matriculas(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
-    with open(Caminhos.A_MATRICULAS, "rb") as doc:
-        # Responde o bot
-        await bot.send_document(
-            msg.chat.id,
-            doc,
-            caption=TxtArquivos.MATRICULAS,
-            parse_mode="HTML",
-        )
+criar_comando_arquivo(
+    "cal2026", "Calendário Escolar 2026", Caminhos.A_CAL_2026, TxtArquivos.CALENDARIO(2026)
+)
+criar_comando_arquivo(
+    "cal2027", "Calendário Escolar 2027", Caminhos.A_CAL_2027, TxtArquivos.CALENDARIO(2027)
+)
+criar_comando_arquivo(
+    "matriculas", "Informativo de matrículas", Caminhos.A_MATRICULAS, TxtArquivos.MATRICULAS
+)

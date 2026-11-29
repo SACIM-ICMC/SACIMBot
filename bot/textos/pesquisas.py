@@ -1,7 +1,15 @@
 from telebot.formatting import hbold, hcode, hitalic, hlink
 
+from bot.telegram.botoes.tipos import ItemMenu
 from constantes import URLICMC
 from entidades.pesquisa import Pesquisa
+
+
+def gerar_pgs_pesquisa(pesquisa: Pesquisa) -> dict[ItemMenu, str]:
+    pgs = {ItemMenu.CAPA_PESQ: TxtPesquisa.PESQUISA(pesquisa)}
+    if pesquisa.linhas:
+        pgs[ItemMenu.LINHAS] = TxtPesquisa.LINHAS(pesquisa.nome, pesquisa.linhas)
+    return pgs
 
 
 class TxtPesquisa:

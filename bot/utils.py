@@ -1,11 +1,23 @@
 import re
 
+from telebot.async_telebot import AsyncTeleBot
 from telebot.formatting import hlink
+from telebot.types import LinkPreviewOptions as LinkPrev
+from telebot.types import Message
+
+from bot.telegram.botoes.msgbotao import MsgComBotoesDinamicos
+
+
+async def enviar_msg(bot: AsyncTeleBot, msg: Message, txt: str | MsgComBotoesDinamicos) -> None:
+    if isinstance(txt, MsgComBotoesDinamicos):
+        await txt.enviar_primeira_mensagem(msg)
+    else:
+        await bot.reply_to(msg, txt, parse_mode="HTML", link_preview_options=LinkPrev(True))
 
 
 # Checagem de argumentos
 def check_args(args: list[str]) -> bool:
-    return args
+    return bool(args)
 
 
 # Formatações

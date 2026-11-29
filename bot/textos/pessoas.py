@@ -2,9 +2,11 @@ from typing import TypedDict
 
 from telebot.formatting import hbold, hcode, hitalic, hlink
 
+from bot.telegram.botoes.tipos import ItemMenu
+from bot.textos.disciplinas import TxtHorarios
 from bot.utils import formatar_email
 from constantes import MAX_RESULTADOS, URLICMC
-from entidades.oferecimento import Horario
+from entidades.oferecimento import Horario, HorarioOfcProfessor
 from entidades.pessoa import PessoaICMC
 
 
@@ -12,6 +14,15 @@ class HorariosPorDisc(TypedDict):
     nome: str
     obs: str
     lista: list[Horario]
+
+
+def gerar_pgs_pessoa(
+    pessoa: PessoaICMC, pesquisas: list[str], horarios: list[HorarioOfcProfessor]
+) -> dict[ItemMenu, str]:
+    return {
+        ItemMenu.CAPA_PESSOA: TxtPessoa.PESSOA(pessoa, pesquisas),
+        ItemMenu.HORARIOS: TxtHorarios.HORARIOS(pessoa.nome, horarios),
+    }
 
 
 class TxtEmail:

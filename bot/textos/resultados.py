@@ -1,10 +1,10 @@
 from telebot.formatting import hbold, hcode
 
-from bot.entidades.resultados import ResDeBusca
+from bot.telegram.botoes.resultados import ListaDeResultados
 
 
 class TxtResDeBusca:
-    def LISTA(res: ResDeBusca, termo_buscado: str, nome_entidade_plural: str) -> str:
+    def LISTA(res: ListaDeResultados, termo_buscado: str, nome_entidade_plural: str) -> str:
         txt_lista = ""
         for i in range(res.inicio, res.fim):
             txt_lista += f"{hcode(f'[{i + 1}]')} {hbold(res.lista[i].nome_item)}\n"

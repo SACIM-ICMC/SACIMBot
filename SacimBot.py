@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from telebot.async_telebot import AsyncTeleBot
 
-from bot.loader import registrar_comandos, registrar_query_handlers, remover_mensagens_expiradas
+from bot.registro import registrar_comandos, registrar_query_handlers, remover_mensagens_expiradas
 
 load_dotenv()
 

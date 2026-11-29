@@ -1,16 +1,12 @@
 from telebot.async_telebot import AsyncTeleBot
-from telebot.types import LinkPreviewOptions as LinkPrev
 from telebot.types import Message
 
-from bot.entidades.callback import CallbackData as CD
-from bot.entidades.comando import criar_comando
-from bot.entidades.mensagem import MsgListaDeResultados
-from bot.entidades.resultados import Resultado
+from bot.buscas.comissao import msg_da_busca_da_comissao_pelo_nome
+from bot.telegram.comandos.comando import criar_comando
 from bot.textos.comissoes import TxtComissao
-from bot.utils import check_args
+from bot.utils import check_args, enviar_msg
 from constantes import CodigosCoCs, CodigosDeptos, SiglasComissoes
 from db.read.comissao import (
-    buscar_comissoes_por_nome,
     obter_presidencia_por_cod_e_sigla,
     obter_representantes_discentes,
 )
@@ -25,23 +21,8 @@ from db.read.comissao import (
 async def comissao(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
 
     nome = " ".join(args)  # Nome da comissão a ser buscada
-
-    # Obtém resultados
-    auto_sugerir, comissoes = buscar_comissoes_por_nome(nome)
-
-    if auto_sugerir or len(comissoes) == 0:
-        txt = (
-            TxtComissao.COMISSAO(comissoes[0]) if auto_sugerir else TxtComissao.NAO_ENCONTRADA(nome)
-        )
-        # Responde o bot
-        await bot.reply_to(msg, txt, parse_mode="HTML", link_preview_options=LinkPrev(True))
-        return
-
-    # Lista dos possíveis resultados com paginação
-    lista = [Resultado(comiss.nome, f"{comiss.codigo}-{comiss.sigla}") for comiss in comissoes]
-    msg_botoes = MsgListaDeResultados(bot, msg.from_user.id, lista, nome, CD.ItemPg.COMISSAO)
-
-    await msg_botoes.enviar_primeira_mensagem(msg)  # Manda a mensagem
+    txt = msg_da_busca_da_comissao_pelo_nome(bot, msg.from_user.id, nome)
+    await enviar_msg(bot, msg, txt)
 
 
 @criar_comando(nome="coc", descricao="Coordenações de Curso")

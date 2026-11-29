@@ -4,6 +4,7 @@ from typing import TypedDict
 from telebot.formatting import escape_html as scp
 from telebot.formatting import hbold, hcode, hitalic
 
+from bot.telegram.botoes.tipos import ItemMenu
 from constantes import DIAS
 from entidades.disciplina import Disciplina
 from entidades.oferecimento import Horario, HorarioOfcProfessor, Oferecimento
@@ -14,6 +15,21 @@ class HorariosPorDisc(TypedDict):
     nome: str
     obs: str
     lista: list[Horario]
+
+
+def gerar_pgs_disciplina(
+    disciplina: Disciplina, requisitos: list[Requisito], oferecimentos: list[Oferecimento]
+) -> dict[ItemMenu, str]:
+    cod = disciplina.codigo
+    nome = disciplina.nome
+    return {
+        ItemMenu.CAPA_DISC: TxtDisc.DISC(disciplina),
+        ItemMenu.EMENTA: TxtDisc.EMENTA(disciplina),
+        ItemMenu.AVALIACAO: TxtDisc.AVALIACAO(disciplina),
+        ItemMenu.BIBLIOGRAFIA: TxtDisc.BIBLIOGRAFIA(disciplina),
+        ItemMenu.REQUISITOS: TxtDisc.REQUISITOS(cod, nome, requisitos),
+        ItemMenu.OFERECIMENTOS: TxtDisc.OFERECIMENTOS(cod, nome, oferecimentos),
+    }
 
 
 class TxtDisc:

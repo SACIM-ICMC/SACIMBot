@@ -8,7 +8,7 @@ from bot.buscas.disciplina import montar_msg_aulas_prof, msg_da_busca_da_discipl
 from bot.buscas.pesquisa import msg_da_busca_da_pesquisa_pelo_id
 from bot.buscas.pessoa import msg_da_busca_da_pessoa_pelo_id
 from bot.telegram.botoes.callback import CallbackBotao, TipoCallbackBotao
-from bot.telegram.botoes.msgbotao import MSGS_COM_BOTOES_DINAMICOS, MsgComBotoesDinamicos
+from bot.telegram.botoes.msg import MSGS_COM_BOTOES_DINAMICOS, MsgComBotoesDinamicos
 from bot.telegram.botoes.tipos import CtrlResultado, ItemMenu, TipoResultado
 from bot.textos.utils import MSG_EXPIRADA, MSG_USUARIO_INVALIDO
 

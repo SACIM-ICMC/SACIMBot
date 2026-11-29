@@ -5,7 +5,7 @@ from telebot.formatting import hlink
 from telebot.types import LinkPreviewOptions as LinkPrev
 from telebot.types import Message
 
-from bot.telegram.botoes.msgbotao import MsgComBotoesDinamicos
+from bot.telegram.botoes.msg import MsgComBotoesDinamicos
 
 
 async def enviar_msg(bot: AsyncTeleBot, msg: Message, txt: str | MsgComBotoesDinamicos) -> None:

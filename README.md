@@ -19,7 +19,11 @@ Atualmente, o Bot roda em um container Docker instalado em um dos PCs da Salinha
 Caso queira nos contactar, ficaremos felizes em interagir por e-mail: `sacim (dot) caaso (at) gmail (dot) com`.
 
 ## 2. Contribuições
-Sinta-se livre para contribuir com o Bot da forma como queira! Por enquanto, não temos diretrizes claras de nomenclatura de commits e branches, então aceitamos sugestões!
+O repositório possui uma branch [`developer`](https://github.com/SACIM-ICMC/SACIMBot/tree/developer), que deverá ser a branch de destino de todos os *Pull Requests* enviados pelos contribuidores. Cada PR será avaliado por membros da organização, que se comunicarão com o autor por meio das discussões.
+
+Os *merges* de branches são feitos por meio de *rebases*, então lembre-se sempre de usar nomes de commits e branches descritivos!
+
+Para além do código, sinta-se à vontade para contribuir com discussões nos PRs, abertura de *issues* e novas ideias!
 
 Se quiser sugestões do que melhorar ou implementar no Bot, confira na seção [Considerações Finais e Futuro](#considerações-finais-e-futuro).
 
@@ -45,24 +49,33 @@ O Bot em questão roda a partir do programa principal [SacimBot.py](SacimBot.py)
 Para o Bot funcionar, ele precisa realizar duas funções:
 
 - Registrar todos os comandos (/) que ele possui, isto é, definir o que o Bot deve fazer quando alguém enviar um comando para ele.
-- Registrar todos os *listeners* (chamados aqui de *queries*) de interações, isto é, definir o que o Bot deve fazer quando alguém interagir com ele (apesar de significar mais que isso, no contexto do Bot, interprete interações como **clique de botões**).
+- Registrar todos os *listeners* (chamados aqui de *queries* ou *registradores*) de interações, isto é, definir o que o Bot deve fazer quando alguém interagir com ele (apesar de significar mais que isso, no contexto do Bot, interprete interações como **clique de botões**).
 
 A partir disso, o funcionamento do Bot se resume em executar alguma função quando alguém enviar algum comando e quando alguém clicar em algum botão. Os textos de mensagens enviadas pelo Bot estão em [/bot/textos](/bot/textos/).
 
 #### Comandos
 Todos os comandos registrados no Bot estão dispostos na pasta [/bot/comandos/](/bot/comandos/). Os comandos que **não precisam** acessar o Banco de Dados estão todos listados em [/bot/comandos/estaticos.py](/bot/comandos/estaticos.py). Os demais estão agrupados em alguns arquivos `.py` de acordo com sua temática.
 
-Por meio de um `decorador` (disposto em [/bot/entidades/comando.py](/bot/entidades/comando.py)), os comandos da pasta de comandos são lidos e armazenados em uma lista `COMANDOS_BOT` e em um dicionário `COMANDOS_FUNCS` (ambos também no mesmo programa acima). A lista serve para enviar à API do Telegram os comandos a serem cadastrados no menu do Bot (quando se digita `/` no chat), já o dicionário é para relacionar o nome do comando à sua função. É no arquivo [/bot/loader.py](/bot/loader.py) que todos os arquivos na pasta de comandos são importados e devidamente registrados.
+Por meio de algumas funções ou de um `decorador` (dispostos em [/bot/telegram/comandos/comando.py](/bot/telegram/comandos/comando.py)), os comandos da pasta de comandos são lidos e armazenados em uma lista `COMANDOS_BOT` e em um dicionário `COMANDOS_FUNCS` (ambos também no mesmo programa acima). A lista serve para enviar à API do Telegram os comandos a serem cadastrados no menu do Bot (quando se digita `/` no chat), já o dicionário é para relacionar o nome do comando à sua função. É no arquivo [/bot/registro.py](/bot/registro.py) que todos os arquivos na pasta de comandos são importados e devidamente registrados.
 
-Quando um comando é enviado pelo usuário, ele passa no handler global declarado no `loader.py` e executa a função declarada na pasta `comandos`. As funções, essencialmente, respondem o usuário com alguma mensagem. Quando a mensagem **não tem botões**, o procedimento se encerra aí. Porém, caso a mensagem contenha botões, é criada uma instância de alguma classe filha de `MsgComBotoesDinamicos` (declaradas em [/bot/entidades/mensagem.py](/bot/entidades/mensagem.py)), que gerencia toda e qualquer mensagem com botões dinâmicos enviada pelo bot (o termo *dinâmico* é necessário porque existem botões de `URL` no Telegram, que *não emitem interações*).
+Quando um comando é enviado pelo usuário, ele passa no handler global declarado em [/bot/telegram/comandos/handler.py](/bot/telegram/comandos/handler.py) e executa a função declarada na pasta `comandos`. As funções, essencialmente, respondem o usuário com alguma mensagem. Quando a mensagem **não tem botões**, o procedimento se encerra por aí. Porém, caso a mensagem contenha botões, é criada uma instância de alguma classe filha de `MsgComBotoesDinamicos` (declaradas em [/bot/telegram/botoes/msg.py](/bot/telegram/botoes/msg.py)), que gerencia toda e qualquer mensagem com botões dinâmicos enviada pelo bot (o termo *dinâmico* é necessário porque existem botões de `URL` no Telegram, que *não emitem interações*).
 
-#### Mensagem com botões dinâmicos (queries)
-No Bot, utilizamos duas classificações para essas mensagens: as **mensagens de menu**, que contêm uma classe `Menu` ([/bot/entidades/menu.py](/bot/entidades/menu.py)), e as **mensagens de resultados**, que contêm uma classe `Resultado` ([/bot/entidades/resultados.py](/bot/entidades/resultados.py)):
+A maioria dos arquivos de comandos utilizam funções da pasta [/bot/buscas/](/bot/buscas). Isso foi feito para se ter um controle melhor das funções que acessam o Banco de Dados, além de reaproveitar a criação de algumas mensagens no [/bot/telegram/botoes/handler.py](/bot/telegram/botoes/handler.py).
+
+#### Mensagem com botões dinâmicos
+No Bot, utilizamos duas classificações para essas mensagens: as **mensagens de menu**, que contêm uma classe `Menu` ([/bot/telegram/botoes/menu.py](/bot/telegram/botoes/menu.py)), e as **mensagens de resultados**, que contêm uma classe `Resultado` ([/bot/telegram/botoes/resultados.py](/bot/telegram/botoes/resultados.py)):
 
 - **Mensagens de menu**: São mensagens que contêm um menu navegável, como se fossem páginas de um mesmo site. Exemplos: as informações de uma pessoa, de uma pesquisa ou de uma disciplina.
 - **Mensagens de resultados**: É a mensagem de uma lista de resultados de uma busca, que possui a paginação entre os itens e permite acessar um resultado específico. Exemplos: quando mais de um resultado é encontrado ao usar o `/nomedisc` ou `/pessoa`.
 
-Os botões dessas mensagens são gerados por métodos das classes declaradas em [/bot/entidades/botao.py](/bot/entidades/botao.py). Cada um deles possui uma string de *callback* utilizada pelo Bot para identificar o que ele deve fazer. Adotamos uma padronização dessas strings nos métodos declarados em [/bot/entidades/callback.py](/bot/entidades/callback.py). Essas strings são argumentos das *queries* registradas em [/bot/query.py](/bot/query.py), que atualizam as mensagens ou realizam outras ações mediante o clique de um botão.
+Os botões dessas mensagens são gerados por métodos das classes declaradas em [/bot/telegram/botoes/botao.py](/bot/telegram/botoes/botao.py). Cada um deles possui uma string de *callback* utilizada pelo Bot para identificar o que ele deve fazer. Adotamos uma padronização dessas strings nos métodos declarados em [/bot/telegram/botoes/callback.py](/bot/telegram/botoes/callback.py). Essas strings são argumentos do handler registrado em [/bot/telegram/botoes/handler.py](/bot/telegram/botoes/handler.py), que atualiza as mensagens ou realiza outras ações mediante o clique de um botão.
+
+Caso se queira adicionar algum tipo de `MsgMenu` ou `MsgListaDeResultados` nova, o procedimento deve ser:
+1. Adicionar os tipos necessários em [/bot/telegram/botoes/tipos.py](/bot/telegram/botoes/tipos.py).
+procedimento deve ser:
+2. Adicionar os emojis respectivos (no caso do Menu) em [/bot/telegram/botoes/botoes.py](/bot/telegram/botoes/botoes.py).
+3. Adicionar o gerador de páginas (no caso do Menu) no respectivo arquivo do [/bot/textos/](/bot/textos/) (a exemplo do `gerar_pgs_pesquisa` em [/bot/textos/pesquisa.py](/bot/textos/pesquisa.py)).
+
 
 #### Arquivos
 Os documentos enviados por alguns comandos do Bot (como o `/cal2026` e o `/matriculas`) estão dispostos em [/arquivos](/arquivos/), em uma subpasta oculta `/docs`.

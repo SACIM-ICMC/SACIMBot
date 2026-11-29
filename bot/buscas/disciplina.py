@@ -1,6 +1,6 @@
 from telebot.async_telebot import AsyncTeleBot
 
-from bot.telegram.botoes.msgbotao import MsgComBotoesDinamicos, MsgListaDeResultados, MsgMenu
+from bot.telegram.botoes.msg import MsgComBotoesDinamicos, MsgListaDeResultados, MsgMenu
 from bot.telegram.botoes.resultados import Resultado
 from bot.telegram.botoes.tipos import TipoResultado
 from bot.textos.disciplinas import TxtDisc, TxtHorarios, gerar_pgs_disciplina

@@ -7,7 +7,7 @@ from telebot.async_telebot import AsyncTeleBot
 
 from bot.telegram.botoes.callback import CallbackBotao
 from bot.telegram.botoes.handler import handler_botoes
-from bot.telegram.botoes.msgbotao import MSGS_COM_BOTOES_DINAMICOS
+from bot.telegram.botoes.msg import MSGS_COM_BOTOES_DINAMICOS
 from bot.telegram.comandos.comando import COMANDOS_BOT
 from bot.telegram.comandos.handler import handler_comandos
 from constantes import Caminhos

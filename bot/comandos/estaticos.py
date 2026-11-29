@@ -52,11 +52,26 @@ async def ajuda(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
 # Envio de arquivos
 
 criar_comando_arquivo(
-    "cal2026", "Calendário Escolar 2026", Caminhos.A_CAL_2026, TxtArquivos.CALENDARIO(2026)
+    "cal2026", "Calendário Escolar 2026", [Caminhos.A_CAL_2026], TxtArquivos.CALENDARIO(2026)
 )
 criar_comando_arquivo(
-    "cal2027", "Calendário Escolar 2027", Caminhos.A_CAL_2027, TxtArquivos.CALENDARIO(2027)
+    "cal2027", "Calendário Escolar 2027", [Caminhos.A_CAL_2027], TxtArquivos.CALENDARIO(2027)
 )
 criar_comando_arquivo(
-    "matriculas", "Informativo de matrículas", Caminhos.A_MATRICULAS, TxtArquivos.MATRICULAS
+    "matriculas", "Informativo de matrículas", [Caminhos.A_MATRICULAS], TxtArquivos.MATRICULAS
+)
+criar_comando_arquivo(
+    "equiv", "Tabela de equivalências", [Caminhos.A_EQUIV], TxtArquivos.EQUIVALENCIA
+)
+criar_comando_arquivo(
+    "oferecimentos",
+    "Oferecimentos do ICMC",
+    [
+        Caminhos.OFERECS_OUTROS2027_1,
+        Caminhos.OFERECS_SCC2027_1,
+        Caminhos.OFERECS_SSC2027_1,
+        Caminhos.OFERECS_SMA2027_1,
+        Caminhos.OFERECS_SME2027_1,
+    ],
+    TxtArquivos.OFERECIMENTOS,
 )

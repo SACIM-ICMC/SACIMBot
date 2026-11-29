@@ -52,6 +52,9 @@ async def aulas(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
     await enviar_msg(bot, msg, txt)
 
 
+"""
+Desativado como comando: migrar para um scrapper
+
 @criar_comando(
     nome="oferecimento",
     descricao="Oferecimento das matérias de um departamento",
@@ -82,3 +85,4 @@ async def oferecimento(msg: Message, bot: AsyncTeleBot, args: list[str]) -> None
         TxtOfc.OFERECIMENTO(departamento, oferecimento_dpto),
         parse_mode="HTML",
     )
+"""

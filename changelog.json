@@ -1,5 +1,20 @@
 [
     {
+        "versao": "1.0.2",
+        "data": "29/11/2026",
+        "novidades": [
+            "/aulas: Retorna os horários de aulas de graduação de algum docente da USP.",
+            "/equiv: Envia a Tabela de Equivalências do ICMC.",
+            "/oferecimentos: Envia os oferecimentos das disciplinas do ICMC para 2027.1 [Créditos: Zé Zé Gui]",
+            "Atualização do /cal2027 para o Calendário Escolar de 2027 recém publicado.",
+            "Ordenação dos resultados de uma busca por ordem alfabética, e não mais por score da pesquisa."
+        ],
+        "correcoes": [
+            "Busca de nomes por proximidade está mais precisa e retorna mais resultados [Créditos: Caíque Freitas]",
+            "Refatoração da pasta bot do repositório para simplificar o gerenciamento de queries de botões."
+        ]
+    },
+    {
         "versao": "1.0.1",
         "data": "24/11/2026",
         "novidades": [

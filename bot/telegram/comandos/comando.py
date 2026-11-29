@@ -3,7 +3,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
 from telebot.async_telebot import AsyncTeleBot
-from telebot.types import BotCommand, LinkPreviewOptions, Message
+from telebot.types import BotCommand, LinkPreviewOptions, Message, InputMediaDocument
 
 COMANDOS_BOT: list[BotCommand] = []  # Lista de BotCommand para serem adicionados ao bot
 COMANDOS_FUNCS: dict[str, "Comando"] = {}  # Dicionário de funções
@@ -36,12 +36,19 @@ class ComandoEstatico(Comando):
 # Comandos para mandar arquivos já preparados
 @dataclass
 class ComandoArquivo(Comando):
-    caminho: str
+    caminhos: list[str]
     legenda: str
 
     async def executar(self, msg: Message, bot: AsyncTeleBot, args: list[str]) -> None:
-        with open(self.caminho, "rb") as doc:
-            await bot.send_document(msg.chat.id, doc, caption=self.legenda, parse_mode="HTML")
+        if len(self.caminhos) == 1:
+            with open(self.caminhos[0], "rb") as doc:
+                await bot.send_document(msg.chat.id, doc, caption=self.legenda, parse_mode="HTML")
+        else:
+            media = []
+            for caminho in self.caminhos:
+                media.append(InputMediaDocument(open(caminho, "rb")))
+            await bot.send_media_group(msg.chat.id, media)
+            await bot.send_message(msg.chat.id, self.legenda, parse_mode="HTML")
 
 
 # Comandos que executam funções mais elaboradas
@@ -86,9 +93,9 @@ def criar_comando_estatico(
 
 
 def criar_comando_arquivo(
-    nome: str, descricao: str, caminho: str, legenda: str, alias: list[str] | None = None
+    nome: str, descricao: str, caminhos: list[str], legenda: str, alias: list[str] | None = None
 ) -> None:
-    registrar_comando(ComandoArquivo(caminho, legenda), nome, descricao, alias)
+    registrar_comando(ComandoArquivo(caminhos, legenda), nome, descricao, alias)
 
 
 def criar_comando(

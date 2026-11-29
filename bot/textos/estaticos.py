@@ -194,10 +194,11 @@ Vai pra puta que pariu,
         f"📚 {hbold('Materiais')}\n"
         "/cal2026: Calendário Escolar de 2026.\n"
         "/cal2027: Calendário Escolar de 2027.\n"
+        "/equiv: Tabela de equivalências do ICMC.\n"
         "/cartilha: Cartilhas de cursos da SACIM 2026.\n"
         "\n"
         f"🌐 {hbold('Buscas')}\n"
-        "⭐ /aulas [nome]: Horários das aulas de graduação de um docente.\n"
+        "⭐ /aulas [nome]: Aulas de graduação de um docente da USP.\n"
         "⭐ /pessoa [nome]: Informações de uma pessoa (exceto alunos) do ICMC.\n"
         "⭐ /nomedisc [nome]: Informações de uma disciplina pelo nome.\n"
         "/disc [código]: Informações de uma disciplina pelo código.\n"
@@ -205,7 +206,7 @@ Vai pra puta que pariu,
         "/email [nome]: E-mail de uma pessoa (exceto alunos) do ICMC.\n"
         "/pesquisa [nome]: Informações de um grupo de pesquisa do ICMC.\n"
         "/sala [nome]: Sala de uma pessoa do ICMC.\n"
-        "/oferecimento [departamento]: Oferecimento de cada departamento do ICMC.\n"
+        "/oferecimentos: Oferecimento do ICMC.\n"
         "\n"
         f"ℹ️ {hbold('Informações')}\n"
         "⭐ /grad: Sobre o Serviço de Graduação.\n"
@@ -239,13 +240,13 @@ Vai pra puta que pariu,
             txt += f"📢 {hbold(f'Versão {v.versao} — {v.data}')}\n"
 
             if v.novidades:
-                txt += f"{hbold('Novidades')}\n"
+                txt += f"|\n🌟 {hbold('NOVIDADES')}\n"
                 for item in v.novidades:
-                    txt += f"- {item}\n"
+                    txt += f"📌 {item}\n"
             if v.correcoes:
-                txt += f"{hbold('Correções')}\n"
+                txt += f"|\n✅ {hbold('CORREÇÕES')}\n"
                 for item in v.correcoes:
-                    txt += f"- {item}\n"
+                    txt += f"📌 {item}\n"
             txt += "\n"
         return txt
 
@@ -255,3 +256,5 @@ class TxtArquivos(StrEnum):
         return f"📅 {hbold(f'Calendário Escolar {ano}')}"
 
     MATRICULAS = f"🛎️ {hbold('Informativo sobre Matrículas')}"
+    OFERECIMENTOS = f"📚 {hbold('Oferecimentos 2027.1')}"
+    EQUIVALENCIA = f"🟰 {hbold('Tabela de Equivalências')}"

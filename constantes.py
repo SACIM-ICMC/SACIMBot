@@ -122,6 +122,12 @@ class Caminhos(StrEnum):
     LOGO = "arquivos/logo.png"
     COMANDOS_UTEIS = "bot/comandos_uteis.txt"
     CHANGELOG = "changelog.json"
+    OFERECS_SME2027_1 = "arquivos/docs/oferecs/2027_1SME.pdf"
+    OFERECS_SMA2027_1 = "arquivos/docs/oferecs/2027_1SMA.pdf"
+    OFERECS_SCC2027_1 = "arquivos/docs/oferecs/2027_1SCC.pdf"
+    OFERECS_SSC2027_1 = "arquivos/docs/oferecs/2027_1SSC.pdf"
+    OFERECS_OUTROS2027_1 = "arquivos/docs/oferecs/2027_1OUTROS.pdf"
+    A_EQUIV = "arquivos/docs/equiv.xls"
 
     @staticmethod
     def CMD(cmd: str) -> str:
